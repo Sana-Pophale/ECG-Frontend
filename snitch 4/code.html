@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CardiaGuard AI - Detailed ECG Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f3f0f2",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "secondary-fixed-dim": "#65dca4",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dae2ff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e4",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#380d00",
+                    "surface": "#fcf8fb",
+                    "on-surface-variant": "#434654",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-container": "#f0edef",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-primary-fixed": "#001848",
+                    "surface-dim": "#dcd9dc",
+                    "outline": "#737685",
+                    "secondary": "#006c47",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#003d9b",
+                    "on-primary-container": "#c4d2ff",
+                    "alert-red": "#FF5630",
+                    "outline-variant": "#c3c6d6",
+                    "surface-bright": "#fcf8fb",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "inverse-primary": "#b2c5ff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "ecg-grid": "#EBECF0",
+                    "on-secondary-container": "#00734c",
+                    "inverse-surface": "#303032",
+                    "tertiary-container": "#a33500",
+                    "primary-container": "#0052cc",
+                    "surface-tint": "#0c56d0",
+                    "on-secondary-fixed-variant": "#005235",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#fcf8fb",
+                    "secondary-fixed": "#82f9be",
+                    "on-surface": "#1b1b1d",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eae7ea",
+                    "secondary-container": "#82f9be",
+                    "tertiary": "#7b2600",
+                    "on-background": "#1b1b1d",
+                    "tertiary-fixed": "#ffdbcf",
+                    "glass-stroke": "rgba(255, 255, 255, 0.4)",
+                    "surface-container-low": "#f6f3f5",
+                    "on-tertiary-container": "#ffc6b2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#002113",
+                    "surface-bg": "#F5F5F7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "container-max": "1280px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "data-viz-lg": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-viz-lg": ["40px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+        }
+        .ecg-grid-bg {
+            background-size: 20px 20px, 100px 100px;
+            background-image: 
+                linear-gradient(to right, #EBECF0 1px, transparent 1px),
+                linear-gradient(to bottom, #EBECF0 1px, transparent 1px),
+                linear-gradient(to right, #D1D5DB 1px, transparent 1px),
+                linear-gradient(to bottom, #D1D5DB 1px, transparent 1px);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.7; }
+        }
+        .animate-pulse-dot {
+            animation: pulse-dot 0.83s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface-bg font-body-md text-on-surface">
+<div id="root"></div>
+<script type="text/babel">
+        const { useState } = React;
+
+        const SideNavBar = () => (
+            <aside className="fixed left-0 top-0 h-screen w-64 hidden lg:flex flex-col bg-[#1D1D1F] py-lg z-50 shadow-2xl">
+                <div className="px-lg mb-xl">
+                    <h1 className="text-headline-sm font-headline-md text-secondary-fixed">CardiaGuard AI</h1>
+                </div>
+                <nav className="flex-1 space-y-2">
+                    <a className="flex items-center gap-md text-surface-variant/60 hover:text-surface-variant hover:bg-white/5 rounded-lg mx-2 my-1 px-md py-sm transition-all duration-200" href="#">
+                        <span className="material-symbols-outlined">home</span>
+                        <span className="text-label-caps font-label-caps">Home</span>
+                    </a>
+                    <a className="flex items-center gap-md text-surface-variant/60 hover:text-surface-variant hover:bg-white/5 rounded-lg mx-2 my-1 px-md py-sm transition-all duration-200" href="#">
+                        <span className="material-symbols-outlined">monitor_heart</span>
+                        <span className="text-label-caps font-label-caps">Monitoring</span>
+                    </a>
+                    <a className="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-md py-sm" href="#">
+                        <span className="material-symbols-outlined">show_chart</span>
+                        <span className="text-label-caps font-label-caps">Analytics</span>
+                    </a>
+                    <a className="flex items-center gap-md text-surface-variant/60 hover:text-surface-variant hover:bg-white/5 rounded-lg mx-2 my-1 px-md py-sm transition-all duration-200" href="#">
+                        <span className="material-symbols-outlined">history</span>
+                        <span className="text-label-caps font-label-caps">History</span>
+                    </a>
+                    <a className="flex items-center gap-md text-surface-variant/60 hover:text-surface-variant hover:bg-white/5 rounded-lg mx-2 my-1 px-md py-sm transition-all duration-200" href="#">
+                        <span className="material-symbols-outlined">settings_heart</span>
+                        <span className="text-label-caps font-label-caps">Settings</span>
+                    </a>
+                </nav>
+                <div className="px-lg mt-auto pt-lg border-t border-white/10">
+                    <div className="flex items-center gap-md mb-lg">
+                        <div className="w-10 h-10 rounded-full bg-secondary-fixed/20 overflow-hidden">
+                            <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQO10dn9pMJ0x3j9WxEkzsB1oIZp0UwHIm4JXDcRZT7ZpummdwDWVG43TgP0LEJobmGW0rkmGQtbuM8Evv1q6APKjlhs36TsYdW6rhhj-TtcHuFb_a3s5HUhpayTpOu71ZCMlOnKinYiSEfDEzfrpSZ0DpywL3jOw7miZZMib7ppALYOnsJOyQsoPPrlcqr0tPtpCrbexOMHZ3AjovNkuArk81bs3uyzS3nc-6NuO7EN_U6qLFDGrYyK0h3OOko4MsTR7jQCoJYrQ" alt="Physician"/>
+                        </div>
+                        <div>
+                            <p className="text-on-secondary-fixed text-sm font-bold">Dr. Heartly</p>
+                            <p className="text-surface-variant/50 text-xs">ID: 9942</p>
+                        </div>
+                    </div>
+                    <button className="w-full bg-primary-container text-on-primary-container py-sm rounded-lg text-label-caps font-label-caps hover:brightness-110 transition-all">
+                        New Report
+                    </button>
+                </div>
+            </aside>
+        );
+
+        const TopAppBar = () => (
+            <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-xl border-b border-glass-stroke shadow-sm px-gutter py-md">
+                <div className="max-w-container-max mx-auto flex justify-between items-center">
+                    <div className="flex items-center gap-md">
+                        <button className="lg:hidden text-primary">
+                            <span className="material-symbols-outlined">menu</span>
+                        </button>
+                        <h2 className="text-headline-md font-headline-md font-bold text-primary">Reports</h2>
+                    </div>
+                    <div className="flex items-center gap-lg">
+                        <div className="hidden md:flex items-center bg-surface-container rounded-full px-md py-xs">
+                            <span className="material-symbols-outlined text-outline">search</span>
+                            <input className="bg-transparent border-none focus:ring-0 text-body-md w-48" placeholder="Search patient ID..." type="text"/>
+                        </div>
+                        <div className="flex items-center gap-sm">
+                            <button className="p-sm rounded-full hover:bg-primary/5 transition-all text-on-surface-variant">
+                                <span className="material-symbols-outlined">notifications</span>
+                            </button>
+                            <button className="p-sm rounded-full hover:bg-primary/5 transition-all text-on-surface-variant">
+                                <span className="material-symbols-outlined">settings</span>
+                            </button>
+                        </div>
+                        <button className="hidden md:block bg-primary text-on-primary px-lg py-sm rounded-lg text-label-caps font-label-caps font-bold transition-transform active:scale-95">
+                            Emergency Call
+                        </button>
+                    </div>
+                </div>
+            </header>
+        );
+
+        const ECGRenderer = ({ bpm = 72 }) => (
+            <div className="glass-card rounded-xl p-lg overflow-hidden relative min-h-[400px] flex flex-col">
+                <div className="flex justify-between items-center mb-lg">
+                    <h4 className="text-label-caps font-label-caps text-outline uppercase">Active Trace: Lead II</h4>
+                    <div className="flex items-center gap-md">
+                        <span className="text-mono-data font-mono-data text-primary">{bpm} BPM</span>
+                        <div className="flex gap-xs">
+                            <button className="p-xs hover:bg-surface-container rounded transition-colors"><span className="material-symbols-outlined text-[20px]">zoom_in</span></button>
+                            <button className="p-xs hover:bg-surface-container rounded transition-colors"><span className="material-symbols-outlined text-[20px]">zoom_out</span></button>
+                            <button className="p-xs hover:bg-surface-container rounded transition-colors"><span className="material-symbols-outlined text-[20px]">fullscreen</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div className="flex-1 ecg-grid-bg rounded-lg border border-outline-variant/30 relative overflow-hidden">
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 200">
+                        <polyline fill="none" points="0,100 50,100 60,90 70,110 80,100 120,100 125,80 135,160 145,20 155,100 200,100 210,95 220,105 230,100 280,100 330,100 340,90 350,110 360,100 400,100 405,80 415,160 425,20 435,100 480,100 490,95 500,105 510,100 560,100 610,100 620,90 630,110 640,100 680,100 685,80 695,160 705,20 715,100 760,100 770,95 780,105 790,100 840,100 890,100 900,90 910,110 920,100 960,100 965,80 975,160 985,20 995,100" stroke="#0052cc" strokeWidth="2"></polyline>
+                    </svg>
+                    <div className="absolute bottom-2 left-0 right-0 px-md flex justify-between text-[10px] text-outline font-mono-data uppercase">
+                        <span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span>
+                    </div>
+                </div>
+            </div>
+        );
+
+        const AISummary = () => (
+            <div className="glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div className="flex items-center gap-md mb-sm">
+                    <span className="material-symbols-outlined text-primary">psychology</span>
+                    <h4 className="text-label-caps font-label-caps text-primary uppercase">AI Diagnostic Insight</h4>
+                </div>
+                <p className="text-body-lg font-body-lg text-on-surface leading-relaxed">
+                    "The automated analysis shows a regular sinus rhythm with no significant ST-segment abnormalities detected. Continuous monitoring recommended."
+                </p>
+                <div className="mt-md flex items-center gap-xs text-sm text-on-surface-variant/70 italic">
+                    <span className="material-symbols-outlined text-[16px]">info</span>
+                    <span>This summary is generated by CardiaGuard Edge-AI v4.2. Verify with clinical expertise.</span>
+                </div>
+            </div>
+        );
+
+        const ProbabilityMapping = () => {
+            const risks = [
+                { name: "Arrhythmia", value: 5, color: "bg-primary", textColor: "text-primary" },
+                { name: "AFib", value: 2, color: "bg-primary", textColor: "text-primary" },
+                { name: "Myocardial Infarction", value: 0.1, color: "bg-secondary", textColor: "text-secondary" },
+                { name: "Normal Sinus", value: 92.9, color: "bg-secondary", textColor: "text-secondary" }
+            ];
+
+            return (
+                <div className="glass-card rounded-xl p-lg">
+                    <h4 className="text-label-caps font-label-caps text-outline uppercase mb-lg">Probability Mapping</h4>
+                    <div className="space-y-lg">
+                        {risks.map((risk, idx) => (
+                            <div key={idx} className="space-y-xs">
+                                <div className="flex justify-between items-end">
+                                    <span className="text-body-md font-bold">{risk.name}</span>
+                                    <span className={`text-mono-data font-mono-data ${risk.textColor}`}>{risk.value}%</span>
+                                </div>
+                                <div className="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+                                    <div className={`h-full ${risk.color} transition-all duration-1000 ease-out`} style={{ width: `${risk.value}%` }}></div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="mt-xl flex justify-center">
+                        <div className="relative w-48 h-48 flex items-center justify-center">
+                            <div className="absolute inset-0 border-2 border-outline-variant/30 rounded-full"></div>
+                            <div className="absolute inset-4 border border-outline-variant/20 rounded-full"></div>
+                            <div className="absolute inset-8 border border-outline-variant/10 rounded-full"></div>
+                            <div className="w-0.5 h-full bg-outline-variant/20 absolute left-1/2 -translate-x-1/2"></div>
+                            <div className="h-0.5 w-full bg-outline-variant/20 absolute top-1/2 -translate-y-1/2"></div>
+                            <div className="z-10 bg-primary/20 p-2 rounded-full border border-primary/40 backdrop-blur-sm">
+                                <span className="text-primary font-bold text-xs">AI STABLE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const MetricCard = ({ icon, label, value, unit }) => (
+            <div className="glass-card rounded-xl p-md flex flex-col items-center text-center">
+                <span className="material-symbols-outlined text-primary mb-xs">{icon}</span>
+                <span className="text-label-caps font-label-caps text-outline uppercase text-[10px]">{label}</span>
+                <span className="text-headline-md font-headline-md">{value}</span>
+                <span className="text-[10px] text-outline">{unit}</span>
+            </div>
+        );
+
+        const Footer = () => (
+            <footer className="w-full py-xl mt-auto border-t border-outline-variant/30 bg-surface-container/50">
+                <div className="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <div className="space-y-md">
+                        <p className="text-label-caps font-label-caps text-primary">CardiaGuard AI</p>
+                        <p className="text-body-md text-on-surface-variant">Clinical Intelligence for Cardiac Care.</p>
+                        <p className="text-body-md text-on-surface-variant/60">© 2024 CardiaGuard AI.</p>
+                    </div>
+                    <div className="space-y-md">
+                        <h5 className="text-label-caps font-label-caps text-on-surface-variant font-bold">Legal</h5>
+                        <ul className="space-y-xs text-body-md text-on-surface-variant">
+                            <li><a className="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                            <li><a className="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div className="space-y-md">
+                        <h5 className="text-label-caps font-label-caps text-on-surface-variant font-bold">Compliance</h5>
+                        <ul className="space-y-xs text-body-md text-on-surface-variant">
+                            <li><a className="hover:text-primary transition-colors" href="#">FDA Compliance</a></li>
+                            <li><a className="hover:text-primary transition-colors" href="#">HIPAA Guidelines</a></li>
+                        </ul>
+                    </div>
+                    <div className="space-y-md">
+                        <h5 className="text-label-caps font-label-caps text-on-surface-variant font-bold">Support</h5>
+                        <button className="bg-primary/5 text-primary px-lg py-sm rounded-lg text-label-caps font-label-caps font-bold w-full hover:bg-primary/10 transition-all">
+                            Contact Specialist
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        const MobileNav = () => (
+            <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-xl border-t border-glass-stroke h-16 flex justify-around items-center px-md z-50">
+                <button className="flex flex-col items-center gap-xs text-on-surface-variant">
+                    <span className="material-symbols-outlined">home</span>
+                    <span className="text-[10px] font-label-caps">Home</span>
+                </button>
+                <button className="flex flex-col items-center gap-xs text-primary">
+                    <span className="material-symbols-outlined">show_chart</span>
+                    <span className="text-[10px] font-label-caps">Analysis</span>
+                </button>
+                <div className="-mt-8">
+                    <button className="w-12 h-12 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center">
+                        <span className="material-symbols-outlined">add</span>
+                    </button>
+                </div>
+                <button className="flex flex-col items-center gap-xs text-on-surface-variant">
+                    <span className="material-symbols-outlined">history</span>
+                    <span className="text-[10px] font-label-caps">History</span>
+                </button>
+                <button className="flex flex-col items-center gap-xs text-on-surface-variant">
+                    <span className="material-symbols-outlined">settings</span>
+                    <span className="text-[10px] font-label-caps">Settings</span>
+                </button>
+            </nav>
+        );
+
+        const App = () => {
+            return (
+                <div className="flex min-h-screen w-full">
+                    <SideNavBar />
+                    <main className="flex-1 lg:ml-64 flex flex-col">
+                        <TopAppBar />
+                        <div className="p-gutter max-w-container-max mx-auto w-full space-y-lg">
+                            <section className="glass-card rounded-xl p-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+                                <div className="space-y-xs">
+                                    <span className="text-label-caps font-label-caps text-outline uppercase tracking-widest">Recording Session</span>
+                                    <div className="flex items-center gap-md">
+                                        <h3 className="text-headline-lg font-headline-lg text-on-surface">Patient #CG-88219</h3>
+                                        <div className="flex items-center gap-xs px-sm py-1 bg-secondary/10 text-secondary rounded-full">
+                                            <span className="w-2 h-2 bg-secondary rounded-full animate-pulse-dot"></span>
+                                            <span className="text-label-caps font-label-caps">Verified</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap gap-lg mt-sm text-body-md text-on-surface-variant">
+                                        <div className="flex items-center gap-xs">
+                                            <span className="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+                                            <span>Oct 24, 2023 • 14:32:05</span>
+                                        </div>
+                                        <div className="flex items-center gap-xs">
+                                            <span className="material-symbols-outlined text-primary text-[18px]">timer</span>
+                                            <span>Duration: 05:00:00</span>
+                                        </div>
+                                        <div className="flex items-center gap-xs">
+                                            <span className="material-symbols-outlined text-primary text-[18px]">bolt</span>
+                                            <span>Lead II (High Res)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex gap-sm w-full md:w-auto">
+                                    <button className="flex-1 md:flex-none flex items-center justify-center gap-xs px-lg py-md border border-primary text-primary rounded-lg font-bold text-label-caps font-label-caps hover:bg-primary/5 transition-all active:scale-95">
+                                        <span className="material-symbols-outlined">download</span>
+                                        Download PDF
+                                    </button>
+                                    <button className="flex-1 md:flex-none flex items-center justify-center gap-xs px-lg py-md bg-primary text-on-primary rounded-lg font-bold text-label-caps font-label-caps hover:brightness-110 transition-all active:scale-95">
+                                        <span className="material-symbols-outlined">share</span>
+                                        Share with Physician
+                                    </button>
+                                </div>
+                            </section>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+                                <section className="lg:col-span-8 space-y-lg">
+                                    <ECGRenderer />
+                                    <AISummary />
+                                </section>
+                                <section className="lg:col-span-4 space-y-lg">
+                                    <ProbabilityMapping />
+                                    <div className="grid grid-cols-2 gap-md">
+                                        <MetricCard icon="monitor_heart" label="Avg HR" value="72" unit="BPM" />
+                                        <MetricCard icon="compress" label="QT Interval" value="395" unit="ms" />
+                                    </div>
+                                </section>
+                            </div>
+                            <Footer />
+                        </div>
+                    </main>
+                    <MobileNav />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body></html>

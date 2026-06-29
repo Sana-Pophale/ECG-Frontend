@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | VitalTrace IoMT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Use predicted Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f3f0f2",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "secondary-fixed-dim": "#65dca4",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dae2ff",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e4",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#380d00",
+                    "surface": "#fcf8fb",
+                    "on-surface-variant": "#434654",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-container": "#f0edef",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-primary-fixed": "#001848",
+                    "surface-dim": "#dcd9dc",
+                    "outline": "#737685",
+                    "secondary": "#006c47",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#003d9b",
+                    "on-primary-container": "#c4d2ff",
+                    "alert-red": "#FF5630",
+                    "outline-variant": "#c3c6d6",
+                    "surface-bright": "#fcf8fb",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "inverse-primary": "#b2c5ff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "ecg-grid": "#EBECF0",
+                    "on-secondary-container": "#00734c",
+                    "inverse-surface": "#303032",
+                    "tertiary-container": "#a33500",
+                    "primary-container": "#0052cc",
+                    "surface-tint": "#0c56d0",
+                    "on-secondary-fixed-variant": "#005235",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#fcf8fb",
+                    "secondary-fixed": "#82f9be",
+                    "on-surface": "#1b1b1d",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eae7ea",
+                    "secondary-container": "#82f9be",
+                    "tertiary": "#7b2600",
+                    "on-background": "#1b1b1d",
+                    "tertiary-fixed": "#ffdbcf",
+                    "glass-stroke": "rgba(255, 255, 255, 0.4)",
+                    "surface-container-low": "#f6f3f5",
+                    "on-tertiary-container": "#ffc6b2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#002113",
+                    "surface-bg": "#F5F5F7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "container-max": "1280px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "data-viz-lg": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-viz-lg": ["40px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface-bg font-body-md text-on-surface min-h-screen flex items-center justify-center overflow-x-hidden">
+<div class="flex w-full min-h-screen bg-white overflow-hidden">
+<!-- Left Side: Visual/Medical Background -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-primary-container overflow-hidden items-center justify-center">
+<!-- Animated Background Shader (Representing Pulse/Vital Data) -->
+
+<div class="relative z-10 p-xl max-w-lg text-white">
+<div class="mb-lg">
+<span class="material-symbols-outlined text-6xl text-secondary-fixed">monitor_heart</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-md">VitalTrace IoMT</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container/80">
+                    Precision monitoring for better patient outcomes. Real-time cardiac insights powered by advanced medical intelligence.
+                </p>
+<div class="mt-xl space-y-md">
+<div class="flex items-center gap-md glass-panel p-md rounded-xl">
+<span class="material-symbols-outlined text-primary-fixed">verified_user</span>
+<div>
+<p class="font-label-caps text-label-caps text-secondary-fixed">FDA COMPLIANT</p>
+<p class="font-body-md text-body-md">Clinical Grade Precision</p>
+</div>
+</div>
+<div class="flex items-center gap-md glass-panel p-md rounded-xl">
+<span class="material-symbols-outlined text-primary-fixed">security</span>
+<div>
+<p class="font-label-caps text-label-caps text-secondary-fixed">HIPAA SECURE</p>
+<p class="font-body-md text-body-md">End-to-End Encryption</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Foreground Image Overlay -->
+<div class="absolute inset-0 z-0 mix-blend-overlay">
+<div class="w-full h-full opacity-30" data-alt="A high-tech clinical laboratory setting with advanced medical monitors displaying blue heart rate waves. The lighting is bright and modern, with soft shadows and a clean, high-key white aesthetic. The atmosphere is professional and sterile, featuring hints of teal and navy blue medical accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHjn21MfE3HQg4maq0GcB1TYvg9QKubnkZXdmsEzL3CxB1uDKafNViAJ1ehGLY_fBwaW7Rcn7yiD33XQm643GNSa5Pij2MnB7pj-azBAOuAWvyh7jqgl1rsTvEHDORgWioABpPkS3byGzi6nh8PvaWab1GvLGk54gGlZNJvlv4JIsljgrUwlbdHBFJ4FekSaB3jWn6l4JLYojj9igmL24RDJxM228oEKkodMbTy9vlgrDvHPqLcL392ldBD0kGjedWq24gvjmOb08')"></div>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="w-full lg:w-1/2 flex flex-col justify-center items-center px-gutter py-xl bg-surface-container-lowest">
+<div class="w-full max-w-md">
+<!-- Brand Header for Mobile -->
+<div class="lg:hidden mb-lg text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm">monitor_heart</span>
+<h2 class="font-headline-md text-headline-md text-primary">VitalTrace IoMT</h2>
+</div>
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg mb-xs text-on-surface">Welcome Back</h2>
+<p class="text-on-surface-variant font-body-md">Please enter your clinical credentials to access the dashboard.</p>
+</div>
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<!-- Role Selection -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-outline block">Account Role</label>
+<div class="grid grid-cols-3 gap-sm">
+<button class="role-btn flex flex-col items-center justify-center p-sm border border-outline-variant rounded-lg transition-all hover:bg-primary/5 group" data-role="Patient" onclick="selectRole(this)" type="button">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-1">person</span>
+<span class="text-[10px] font-bold">Patient</span>
+</button>
+<button class="role-btn flex flex-col items-center justify-center p-sm border-2 border-primary bg-primary/5 rounded-lg transition-all group" data-role="Doctor" onclick="selectRole(this)" type="button">
+<span class="material-symbols-outlined text-primary mb-1">medical_services</span>
+<span class="text-[10px] font-bold text-primary">Doctor</span>
+</button>
+<button class="role-btn flex flex-col items-center justify-center p-sm border border-outline-variant rounded-lg transition-all hover:bg-primary/5 group" data-role="Clinic" onclick="selectRole(this)" type="button">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-1">domain</span>
+<span class="text-[10px] font-bold">Clinic</span>
+</button>
+</div>
+</div>
+<!-- Email Field -->
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-outline block" for="email">Clinical Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-md">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-0 transition-colors" id="email" placeholder="name@vitaltrace.med" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-outline" for="password">Access Key</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-md">lock</span>
+<input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-0 transition-colors" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-md">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary/20" id="remember" type="checkbox"/>
+<label class="ml-2 font-body-md text-sm text-on-surface-variant" for="remember">Remember device for 30 days</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 bg-primary text-white font-headline-md text-body-md rounded-lg hover:bg-primary-container active:scale-95 transition-all shadow-md" type="submit">
+                        Sign In to Dashboard
+                    </button>
+</form>
+<!-- Signup Link -->
+<div class="mt-xl text-center">
+<p class="font-body-md text-on-surface-variant">
+                        New to VitalTrace? 
+                        <a class="text-primary font-bold hover:underline" href="#">Create an Account</a>
+</p>
+</div>
+<!-- Legal Footer -->
+<div class="mt-xl pt-lg border-t border-outline-variant/30 flex justify-between">
+<p class="font-label-caps text-[10px] text-outline">© 2024 VITALTRACE IOMT</p>
+<div class="flex gap-md">
+<a class="font-label-caps text-[10px] text-outline hover:text-primary" href="#">PRIVACY</a>
+<a class="font-label-caps text-[10px] text-outline hover:text-primary" href="#">TERMS</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        function selectRole(element) {
+            // Reset all buttons
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-primary', 'bg-primary/5');
+                btn.classList.add('border', 'border-outline-variant');
+                
+                const icon = btn.querySelector('.material-symbols-outlined');
+                const text = btn.querySelector('span:last-child');
+                
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-outline');
+                text.classList.remove('text-primary');
+                text.classList.add('text-on-surface-variant');
+            });
+
+            // Set active state for clicked button
+            element.classList.remove('border', 'border-outline-variant');
+            element.classList.add('border-2', 'border-primary', 'bg-primary/5');
+            
+            const activeIcon = element.querySelector('.material-symbols-outlined');
+            const activeText = element.querySelector('span:last-child');
+            
+            activeIcon.classList.remove('text-outline');
+            activeIcon.classList.add('text-primary');
+            activeText.classList.add('text-primary');
+        }
+
+        // Add some micro-interactions
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>
